@@ -1,4 +1,4 @@
-stm32f4_bldc/adc.o: ..\user\adc.c ..\user\adc.h \
+stm32f4_bldc/adc.o: ..\Lib\adc.c ..\Lib\adc.h \
   C:\Keil_v5\ARM\ARMCLANG\include\stdint.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h \
   ..\Core\Inc\stm32f4xx_hal_conf.h \

@@ -3,8 +3,8 @@
  * Auto generated Run-Time-Environment Configuration File
  *      *** Do not modify ! ***
  *
- * Project: 'STM32F4_BLDC'
- * Target:  'STM32F4_BLDC'
+ * Project: 'STM32F4_BLDC' 
+ * Target:  'STM32F4_BLDC' 
  */
 
 #ifndef RTE_COMPONENTS_H

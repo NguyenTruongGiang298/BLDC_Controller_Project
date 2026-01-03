@@ -1,5 +1,5 @@
-stm32f4_bldc/motor_commute.o: ..\user\motor_commute.c \
-  ..\user\motor_commute.h C:\Keil_v5\ARM\ARMCLANG\include\stdint.h \
+stm32f4_bldc/motor_commute.o: ..\Lib\motor_commute.c \
+  ..\Lib\motor_commute.h C:\Keil_v5\ARM\ARMCLANG\include\stdint.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h \
   ..\Core\Inc\stm32f4xx_hal_conf.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc.h \

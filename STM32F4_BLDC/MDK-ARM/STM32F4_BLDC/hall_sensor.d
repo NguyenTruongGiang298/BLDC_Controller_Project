@@ -1,4 +1,4 @@
-stm32f4_bldc/hall_sensor.o: ..\user\hall_sensor.c ..\user\hall_sensor.h \
+stm32f4_bldc/hall_sensor.o: ..\Lib\hall_sensor.c ..\Lib\hall_sensor.h \
   C:\Keil_v5\ARM\ARMCLANG\include\stdint.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h \
   ..\Core\Inc\stm32f4xx_hal_conf.h \
