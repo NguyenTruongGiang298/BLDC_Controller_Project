@@ -30,8 +30,8 @@
 "stm32f4_bldc\hall_sensor.o"
 "stm32f4_bldc\motor_commute.o"
 "stm32f4_bldc\pid.o"
-"stm32f4_bldc\prasejs.o"
-"stm32f4_bldc\ssd1309.o"
+"stm32f4_bldc\ssd1306.o"
+"stm32f4_bldc\fonts_ssd1306.o"
 --strict --scatter "STM32F4_BLDC\STM32F4_BLDC.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

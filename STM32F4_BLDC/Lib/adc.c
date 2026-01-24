@@ -11,20 +11,25 @@
 #include "adc.h"
 #include "stm32f4xx_hal_adc.h"
 
-static inline uint16_t Adc_To_Vel(int32_t adc_val)
+static inline uint16_t Adc_To_Vel(int32_t v)
 {
-    return (uint16_t)(adc_val* MAX_SPEED / ADC_12_BIT);
+    return (uint16_t)(v* MAX_SPEED / ADC_12_BIT);
 }
-void ADC_Calculate(ADC_HandleTypeDef *adc, ADC_TypeDef_t *adc_val)
+static inline uint16_t Adc_To_Pwm(int32_t v)
 {
-    adc_val->adc_avg += HAL_ADC_GetValue(adc);
-	  adc_val->index++;
-	  if(adc_val->index == 50)
+    return (uint16_t)(v* MAX_DUTY / ADC_12_BIT);
+}
+void ADC_Calculate(ADC_HandleTypeDef *adc, ADC_TypeDef_t *v)
+{
+    v->val_avg += HAL_ADC_GetValue(adc);
+      v->index++;
+      if(NUMBER_OF_SAMPLES == v->index)
     {
-        adc_val->adc_flag=1;
-        adc_val->value = adc_val->adc_avg /50;
-        adc_val->index=0;
-        adc_val->adc_avg=0;
-        adc_val->VelSP = Adc_To_Vel(adc_val->value);
+        v->adc_flag=1;
+        v->val = v->val_avg /NUMBER_OF_SAMPLES;
+        v->index=0;
+        v->val_avg=0;
+        v->VelSP = Adc_To_Vel(v->val);
+              v->pwm = Adc_To_Pwm(v->val);
     }
 }

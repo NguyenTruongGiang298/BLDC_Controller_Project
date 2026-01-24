@@ -14,13 +14,13 @@
 
 #include "stdint.h"
 
-#define MOTOR_POLE_PAIRS (4U)
+#define PULSE_PER_ROUND  (24U)
 #define PI               (3.14159265359)
-#define MAX_TICKS        (1000000)
-#define VELOCITY_ERROR   (-1)
-#define ERROR_STEP       (-2)
+#define MAX_TICKS        (1000000U)
+#define VELOCITY_ERROR   (0U)
+#define ERROR_STEP       (0U)
 
-int8_t Read_Hall_Sensor(void);
-int16_t Calculate_Vel_RPM(const uint32_t ticks);
+uint8_t Read_Hall_Sensor(void);
+uint16_t Calculate_Vel_RPM(const uint32_t ticks);
 float Calculate_Vel_Rads(const uint32_t ticks);
 #endif /* HALL_SENSOR_H */

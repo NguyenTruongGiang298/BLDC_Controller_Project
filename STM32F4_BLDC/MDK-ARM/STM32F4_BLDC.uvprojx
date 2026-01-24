@@ -82,7 +82,7 @@
           </BeforeMake>
           <AfterMake>
             <RunUserProg1>0</RunUserProg1>
-            <RunUserProg2>0</RunUserProg2>
+            <RunUserProg2>1</RunUserProg2>
             <UserProg1Name></UserProg1Name>
             <UserProg2Name></UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F407xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;..\Lib</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;../Lib</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -630,16 +630,6 @@
               <FilePath>..\Lib\pid.h</FilePath>
             </File>
             <File>
-              <FileName>PraseJS.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\Lib\PraseJS.h</FilePath>
-            </File>
-            <File>
-              <FileName>ssd1309.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\Lib\ssd1309.h</FilePath>
-            </File>
-            <File>
               <FileName>adc.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Lib\adc.c</FilePath>
@@ -665,14 +655,24 @@
               <FilePath>..\Lib\pid.c</FilePath>
             </File>
             <File>
-              <FileName>PraseJS.c</FileName>
+              <FileName>ssd1306.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Lib\PraseJS.c</FilePath>
+              <FilePath>..\Lib\ssd1306.c</FilePath>
             </File>
             <File>
-              <FileName>ssd1309.c</FileName>
+              <FileName>ssd1306.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Lib\ssd1306.h</FilePath>
+            </File>
+            <File>
+              <FileName>Fonts_SSD1306.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Lib\ssd1309.c</FilePath>
+              <FilePath>..\Lib\Fonts_SSD1306.c</FilePath>
+            </File>
+            <File>
+              <FileName>Fonts_SSD1306.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Lib\Fonts_SSD1306.h</FilePath>
             </File>
           </Files>
         </Group>

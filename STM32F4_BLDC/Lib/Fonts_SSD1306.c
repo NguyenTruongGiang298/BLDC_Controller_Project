@@ -1,16 +1,16 @@
 /**
- * @file Fonts.c
+ * @file Fonts_SSD1306.c
  * @author Nguyễn Trường Giang
- * @brief Define Fonts Template to use on Oled
+ * @brief Define different font sizes for SSD1306 Driver
  * @version 0.1
- * @date 2025-12-12
+ * @date 2025-12-07
  *
  * @copyright Copyright (c) 2025
  *
  */
-#include "Fonts.h"
+#include "Fonts_SSD1306.h"
 
-#ifdef SSD1309_INCLUDE_FONT_7x10 /*Width 7 - Height 10*/
+#ifdef SSD1306_INCLUDE_FONT_7x10 /*Width 7 - Height 10*/
 static const uint16_t Font7x10 [] = {
 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,  // sp
 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x0000, 0x1000, 0x0000, 0x0000,  // !
@@ -111,7 +111,7 @@ static const uint16_t Font7x10 [] = {
 const SSD1306_Font_t Font_7x10 = {7, 10, Font7x10, NULL};
 #endif
 
-#ifdef SSD1309_INCLUDE_FONT_11x18 /*Width 11 - Height 18*/
+#ifdef SSD1306_INCLUDE_FONT_11x18 /*Width 11 - Height 18*/
 static const uint16_t Font11x18 [] = {
 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,   // sp
 0x0000, 0x0C00, 0x0C00, 0x0C00, 0x0C00, 0x0C00, 0x0C00, 0x0C00, 0x0C00, 0x0C00, 0x0C00, 0x0C00, 0x0000, 0x0C00, 0x0C00, 0x0000, 0x0000, 0x0000,   // !

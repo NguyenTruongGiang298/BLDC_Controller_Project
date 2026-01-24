@@ -19,9 +19,10 @@ typedef struct {
     double limit_min;  // Saturation min
     double limit_max;  // Saturation max
     double kb;         // Anti-windup gain
+	  double Ti;
 } PID_t;
 
-void PID_Init(PID_t *pid, double kp, double ki, double kd, double Ts,
+ void PID_Init(PID_t *pid, double kp, double ki, double kd, double Ts,double Ti,
               double alpha, double limit_min, double limit_max);
 const uint16_t PI_Compute(PID_t *pid,const double DesireValue,const double CurrentValue);
 #endif /* PID_H */

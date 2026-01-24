@@ -35,5 +35,5 @@ stm32f4_bldc/main.o: ..\Core\Src\main.c ..\Core\Inc\main.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h ..\Lib\adc.h \
   ..\Lib\hall_sensor.h ..\Lib\motor_commute.h ..\Lib\pid.h \
-  ..\Lib\ssd1309.h C:\Keil_v5\ARM\ARMCLANG\include\stdio.h \
-  ..\Lib\Fonts.h C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h
+  ..\Lib\ssd1306.h C:\Keil_v5\ARM\ARMCLANG\include\stdio.h \
+  ..\Lib\Fonts_SSD1306.h C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h

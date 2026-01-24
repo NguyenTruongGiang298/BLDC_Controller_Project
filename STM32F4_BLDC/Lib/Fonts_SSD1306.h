@@ -1,9 +1,9 @@
 /**
- * @file Fonts.h
+ * @file Fonts_SSD1306.h
  * @author Nguyễn Trường Giang
- * @brief Declare somes Fonts Template to use on Oled
+ * @brief Declare different font sizes for SSD1306 Driver
  * @version 0.1
- * @date 2025-12-12
+ * @date 2025-12-07
  *
  * @copyright Copyright (c) 2025
  *
@@ -11,7 +11,7 @@
 #ifndef FONTS_H
 #define FONTS_H
 
-#include "ssd1309.h"
+#include "ssd1306.h"
 
 
 #ifdef SSD1306_INCLUDE_FONT_7x10
