@@ -610,11 +610,6 @@
               <FilePath>..\Lib\adc.h</FilePath>
             </File>
             <File>
-              <FileName>Fonts.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\Lib\Fonts.h</FilePath>
-            </File>
-            <File>
               <FileName>hall_sensor.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\Lib\hall_sensor.h</FilePath>
@@ -633,11 +628,6 @@
               <FileName>adc.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Lib\adc.c</FilePath>
-            </File>
-            <File>
-              <FileName>Fonts.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Lib\Fonts.c</FilePath>
             </File>
             <File>
               <FileName>hall_sensor.c</FileName>

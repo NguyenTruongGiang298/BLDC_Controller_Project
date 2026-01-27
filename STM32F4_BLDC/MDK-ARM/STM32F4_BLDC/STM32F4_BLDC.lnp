@@ -26,7 +26,6 @@
 "stm32f4_bldc\stm32f4xx_hal_uart.o"
 "stm32f4_bldc\system_stm32f4xx.o"
 "stm32f4_bldc\adc.o"
-"stm32f4_bldc\fonts.o"
 "stm32f4_bldc\hall_sensor.o"
 "stm32f4_bldc\motor_commute.o"
 "stm32f4_bldc\pid.o"

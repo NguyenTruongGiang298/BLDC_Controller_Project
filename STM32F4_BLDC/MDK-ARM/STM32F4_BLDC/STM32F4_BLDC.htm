@@ -3,7 +3,7 @@
 <title>Static Call Graph - [STM32F4_BLDC\STM32F4_BLDC.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image STM32F4_BLDC\STM32F4_BLDC.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Fri Jan 23 22:27:42 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6210000: Last Updated: Tue Jan 27 15:44:10 2026
 <BR><P>
 <H3>Maximum Stack Usage =        256 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -638,14 +638,16 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f407xx.o(RESET)
 </UL>
-<P><STRONG><a name="[90]"></a>BLDC_PreAlign</STRONG> (Thumb, 160 bytes, Stack size 8 bytes, motor_commute.o(.text.BLDC_PreAlign))
+<P><STRONG><a name="[90]"></a>BLDC_PreAlign</STRONG> (Thumb, 162 bytes, Stack size 8 bytes, motor_commute.o(.text.BLDC_PreAlign))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = BLDC_PreAlign
 </UL>
 <BR>[Called By]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GPIO_EXTI_Callback
 </UL>
 
-<P><STRONG><a name="[8d]"></a>Bldc_Motor_Commutate</STRONG> (Thumb, 134 bytes, Stack size 0 bytes, motor_commute.o(.text.Bldc_Motor_Commutate))
-<BR><BR>[Called By]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GPIO_EXTI_Callback
+<P><STRONG><a name="[8d]"></a>Bldc_Motor_Commutate</STRONG> (Thumb, 130 bytes, Stack size 8 bytes, motor_commute.o(.text.Bldc_Motor_Commutate))
+<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = Bldc_Motor_Commutate
+</UL>
+<BR>[Called By]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GPIO_EXTI_Callback
 </UL>
 
 <P><STRONG><a name="[91]"></a>Bldc_Motor_Set_Dir</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, motor_commute.o(.text.Bldc_Motor_Set_Dir))
@@ -782,7 +784,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_I2C_EV_IRQHandler
 </UL>
 
-<P><STRONG><a name="[8b]"></a>HAL_GPIO_EXTI_Callback</STRONG> (Thumb, 370 bytes, Stack size 8 bytes, main.o(.text.HAL_GPIO_EXTI_Callback))
+<P><STRONG><a name="[8b]"></a>HAL_GPIO_EXTI_Callback</STRONG> (Thumb, 386 bytes, Stack size 8 bytes, main.o(.text.HAL_GPIO_EXTI_Callback))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = HAL_GPIO_EXTI_Callback &rArr; Motor_Stop &rArr; HAL_TIMEx_PWMN_Stop
 </UL>
 <BR>[Calls]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Bldc_Motor_Set_Dir
@@ -1252,7 +1254,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f407xx.o(RESET)
 </UL>
-<P><STRONG><a name="[ef]"></a>Motor_Init</STRONG> (Thumb, 54 bytes, Stack size 0 bytes, motor_commute.o(.text.Motor_Init))
+<P><STRONG><a name="[ef]"></a>Motor_Init</STRONG> (Thumb, 40 bytes, Stack size 0 bytes, motor_commute.o(.text.Motor_Init))
 <BR><BR>[Called By]<UL><LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 

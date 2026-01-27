@@ -1,5 +1,6 @@
-stm32f4_bldc/fonts_ssd1306.o: ..\Lib\Fonts_SSD1306.c ..\Lib\Fonts.h \
-  ..\Lib\ssd1309.h C:\Keil_v5\ARM\ARMCLANG\include\stdio.h \
+stm32f4_bldc/fonts_ssd1306.o: ..\Lib\Fonts_SSD1306.c \
+  ..\Lib\Fonts_SSD1306.h ..\Lib\ssd1306.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\stdio.h \
   C:\Keil_v5\ARM\ARMCLANG\include\stdint.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h \
   ..\Core\Inc\stm32f4xx_hal_conf.h \

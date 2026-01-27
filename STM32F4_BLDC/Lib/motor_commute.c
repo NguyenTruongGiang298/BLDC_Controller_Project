@@ -20,159 +20,104 @@ static void Bldc_Motor_CW_Commutate(TIM_HandleTypeDef *htim ,const uint8_t step)
 {
     switch(step)
     {
-        case 5:
-        {
-            //HO1
-            //LO2
-            TIM1->CCER = TIM_CCER_CC1E| TIM_CCER_CC2NE | TIM_CCER_CC3E | TIM_CCER_CC3NE | TIM_CCER_CC3NP;
+        case 5: // phase AB
+            TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC1NP | TIM_CCER_CC2NE | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NE ;
+            TIM1->CCMR1=(PWM_MODE_1 << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (FORCE_INACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
+            TIM1->CCMR2=(FORCE_ACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
+            TIM1->EGR = TIM_EGR_COMG;
+            break;
+        case 1: // phase AC
+            TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC1NP | TIM_CCER_CC2NE | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NE ;
             TIM1->CCMR1=(PWM_MODE_1 << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (FORCE_ACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
             TIM1->CCMR2=(FORCE_INACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
             TIM1->EGR = TIM_EGR_COMG;
             break;
-        }
-        case 4:
-        {
-            //HO3
-            //LO2
-            TIM1->CCER =  TIM_CCER_CC2NE | TIM_CCER_CC3E | TIM_CCER_CC1E |TIM_CCER_CC1NE|TIM_CCER_CC1NP;
-            TIM1->CCMR1 =(FORCE_INACTIVE << TIM_CCMR1_OC1M_Pos)| (0x1UL << TIM_CCMR1_OC1PE_Pos) | (FORCE_ACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
-            TIM1->CCMR2 =(PWM_MODE_1 << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
+        case 3: // phase BC
+            TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC1NE | TIM_CCER_CC2NP | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NE ;
+            TIM1->CCMR1=(FORCE_ACTIVE << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (PWM_MODE_1 << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
+            TIM1->CCMR2=(FORCE_INACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
             TIM1->EGR = TIM_EGR_COMG;
             break;
-        }
-        case 6:
-        {
-            //HO3
-            //LO1
-            TIM1->CCER =  TIM_CCER_CC1NE | TIM_CCER_CC3E| TIM_CCER_CC2E | TIM_CCER_CC2NE | TIM_CCER_CC2NP;
-            TIM1->CCMR1 =(FORCE_ACTIVE << TIM_CCMR1_OC1M_Pos)| (0x1UL << TIM_CCMR1_OC1PE_Pos) | (FORCE_INACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
-            TIM1->CCMR2 =(PWM_MODE_1 << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
+        case 2: // phase BA
+            TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC1NE | TIM_CCER_CC2NP | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NE;
+            TIM1->CCMR1=(FORCE_INACTIVE << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (PWM_MODE_1 << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
+            TIM1->CCMR2=(FORCE_ACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
             TIM1->EGR = TIM_EGR_COMG;
             break;
-        }
-        case 2:
-        {
-            //HO2
-            //LO1
-            TIM1->CCER = TIM_CCER_CC1NE | TIM_CCER_CC2E | TIM_CCER_CC3E |TIM_CCER_CC3NE | TIM_CCER_CC3NP;
-            TIM1->CCMR1 =(FORCE_ACTIVE << TIM_CCMR1_OC1M_Pos)| (0x1UL << TIM_CCMR1_OC1PE_Pos)|(PWM_MODE_1 << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
-            TIM1->CCMR2 =(FORCE_INACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
+        case 6: // phase CA
+            TIM1->CCER =TIM_CCER_CC1E | TIM_CCER_CC1NE | TIM_CCER_CC2NE | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NP; // enable all 6 except CN
+            TIM1->CCMR1=(FORCE_INACTIVE << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (FORCE_ACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
+            TIM1->CCMR2=(PWM_MODE_1 << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
             TIM1->EGR = TIM_EGR_COMG;
             break;
-        }
-        case 3:
-        {
-            //HO2
-            //LO3
-            TIM1->CCER =  TIM_CCER_CC2E | TIM_CCER_CC3NE | TIM_CCER_CC1E |TIM_CCER_CC1NE|TIM_CCER_CC1NP;
-            TIM1->CCMR1 =(FORCE_INACTIVE << TIM_CCMR1_OC1M_Pos)| (0x1UL << TIM_CCMR1_OC1PE_Pos)| (PWM_MODE_1 << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
-            TIM1->CCMR2 =(FORCE_ACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
+        case 4: // phase CB
+            TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC1NE | TIM_CCER_CC2NE | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NP; // enable all 6 except CN
+            TIM1->CCMR1=(FORCE_ACTIVE << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (FORCE_INACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
+            TIM1->CCMR2=(PWM_MODE_1 << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
             TIM1->EGR = TIM_EGR_COMG;
             break;
-        }
-        case 1:
-        {
-            //HO1
-            //LO3
-            TIM1->CCER =  TIM_CCER_CC1E | TIM_CCER_CC3NE| TIM_CCER_CC2E |TIM_CCER_CC2NE|TIM_CCER_CC2NP;
-            TIM1->CCMR1 =(PWM_MODE_1 << TIM_CCMR1_OC1M_Pos)| (0x1UL << TIM_CCMR1_OC1PE_Pos) | (FORCE_INACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
-            TIM1->CCMR2 =(FORCE_ACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
-            TIM1->EGR = TIM_EGR_COMG;
-            break;
-        }
         default:
-        {
             break;
-        }
     }
 }
 static void Bldc_Motor_CCW_Commutate(TIM_HandleTypeDef *htim ,const uint8_t step,const uint16_t duty)
 {
-    TIM1->CCER =0;
     switch(step)
     {
-        case 5:
-        {
-            //HO2
-            //LO1
-            TIM1->CCER = TIM_CCER_CC1NE | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NE | TIM_CCER_CC3NP;
-            TIM1->CCMR1=(FORCE_ACTIVE << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (PWM_MODE_1<< TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
+         case 5: // phase BA
+            TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC1NE | TIM_CCER_CC2NP | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NE ;
+            TIM1->CCMR1=(FORCE_INACTIVE << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (PWM_MODE_1 << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
+            TIM1->CCMR2=(FORCE_ACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
+            TIM1->EGR = TIM_EGR_COMG;
+            break;
+        case 1: // phase CA
+            TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC1E | TIM_CCER_CC2NE | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NP ;
+            TIM1->CCMR1=(FORCE_INACTIVE << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (FORCE_ACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
+            TIM1->CCMR2=(PWM_MODE_1 << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
+            TIM1->EGR = TIM_EGR_COMG;
+            break;
+        case 3: // phase CB
+            TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC1NE | TIM_CCER_CC2NE | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NP ;
+            TIM1->CCMR1=(FORCE_ACTIVE << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (FORCE_INACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
+            TIM1->CCMR2=(PWM_MODE_1 << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
+            TIM1->EGR = TIM_EGR_COMG;
+            break;
+        case 2: // phase AB
+            TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC1NP | TIM_CCER_CC2NE | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NE;
+            TIM1->CCMR1=(PWM_MODE_1 << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (FORCE_INACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
+            TIM1->CCMR2=(FORCE_ACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
+            TIM1->EGR = TIM_EGR_COMG;
+            break;
+        case 6: // phase AC
+            TIM1->CCER =TIM_CCER_CC1E | TIM_CCER_CC1NP | TIM_CCER_CC2NE | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NE; // enable all 6 except CN
+            TIM1->CCMR1=(PWM_MODE_1 << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (FORCE_ACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
             TIM1->CCMR2=(FORCE_INACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
             TIM1->EGR = TIM_EGR_COMG;
             break;
-        }
-        case 4:
-        {
-            //HO2
-            //LO3
-            TIM1->CCER =  TIM_CCER_CC2E | TIM_CCER_CC3NE | TIM_CCER_CC1E | TIM_CCER_CC1NE | TIM_CCER_CC1NP;
-            TIM1->CCMR1 =(FORCE_INACTIVE << TIM_CCMR1_OC1M_Pos)| (0x1UL << TIM_CCMR1_OC1PE_Pos)| ( PWM_MODE_1<< TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
-            TIM1->CCMR2 =(FORCE_ACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
+        case 4: // phase BC
+            TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC1NE | TIM_CCER_CC2NP | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC3NE; // enable all 6 except CN
+            TIM1->CCMR1=(FORCE_ACTIVE << TIM_CCMR1_OC1M_Pos)|(0x1UL << TIM_CCMR1_OC1PE_Pos) |  (PWM_MODE_1 << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
+            TIM1->CCMR2=(FORCE_INACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
             TIM1->EGR = TIM_EGR_COMG;
             break;
-        }
-        case 6:
-        {
-            //HO1
-            //LO3
-            TIM1->CCER =  TIM_CCER_CC1E | TIM_CCER_CC3NE | TIM_CCER_CC2E | TIM_CCER_CC2NE | TIM_CCER_CC2NP ;
-            TIM1->CCMR1 =(PWM_MODE_1 << TIM_CCMR1_OC1M_Pos)| (0x1UL << TIM_CCMR1_OC1PE_Pos) | (FORCE_INACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
-            TIM1->CCMR2 =(FORCE_ACTIVE<< TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
-            TIM1->EGR = TIM_EGR_COMG;
-            break;
-        }
-        case 2:
-        {
-            //HO1
-            //LO2
-            TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC2NE | TIM_CCER_CC3E | TIM_CCER_CC3NE | TIM_CCER_CC3NP;
-            TIM1->CCMR1 =(PWM_MODE_1 << TIM_CCMR1_OC1M_Pos)| (0x1UL << TIM_CCMR1_OC1PE_Pos)|(FORCE_ACTIVE<< TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
-            TIM1->CCMR2 =(FORCE_INACTIVE << TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
-            TIM1->EGR = TIM_EGR_COMG;
-            break;
-        }
-        case 3:
-        {
-            //HO3
-            //LO2
-            TIM1->CCER =  TIM_CCER_CC2NE | TIM_CCER_CC3E | TIM_CCER_CC1E | TIM_CCER_CC1NE | TIM_CCER_CC1NP;
-            TIM1->CCMR1 =(FORCE_INACTIVE << TIM_CCMR1_OC1M_Pos)| (0x1UL << TIM_CCMR1_OC1PE_Pos)| (FORCE_ACTIVE<< TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
-            TIM1->CCMR2 =(PWM_MODE_1<< TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
-            TIM1->EGR = TIM_EGR_COMG;
-            break;
-        }
-        case 1:
-        {
-            //HO3
-            //LO1
-            TIM1->CCER =  TIM_CCER_CC1NE | TIM_CCER_CC3E | TIM_CCER_CC2E | TIM_CCER_CC2NE | TIM_CCER_CC2NP;
-            TIM1->CCMR1 =(FORCE_ACTIVE << TIM_CCMR1_OC1M_Pos)| (0x1UL << TIM_CCMR1_OC1PE_Pos) | (FORCE_INACTIVE << TIM_CCMR1_OC2M_Pos)| (0x1UL << TIM_CCMR1_OC2PE_Pos);
-            TIM1->CCMR2 =(PWM_MODE_1<< TIM_CCMR2_OC3M_Pos)| (0x1UL << TIM_CCMR2_OC3PE_Pos);
-            TIM1->EGR = TIM_EGR_COMG;
-            break;
-        }
         default:
-        {
             break;
-        }
     }
 }
 void BLDC_PreAlign(TIM_HandleTypeDef *htim,uint16_t duty)
  {
-       uint8_t step = ((GPIOA->IDR) >> 3) & 0x07;
-       TIM1->BDTR |= TIM_BDTR_MOE;
-     Bldc_Motor_Commutate(htim, step,duty);
+    uint8_t step = ((GPIOA->IDR) >> 3) & 0x07;
+    TIM1->BDTR |= TIM_BDTR_MOE;
+    Bldc_Motor_Commutate(htim, step,duty);
  }
 void Motor_Init(TIM_HandleTypeDef *htim, uint16_t duty)
 {
     __HAL_TIM_SET_COMPARE(htim, TIM_CHANNEL_1,duty);
     __HAL_TIM_SET_COMPARE(htim, TIM_CHANNEL_2,duty);
     __HAL_TIM_SET_COMPARE(htim, TIM_CHANNEL_3,duty);
-    TIM1->CR1 |= TIM_CR1_ARPE;
     TIM1->CR2 |= TIM_CR2_CCPC; // TURN ON CCPC BIT
     TIM1->CCER = 0;
-    TIM1->BDTR =  TIM_BDTR_OSSI | TIM_BDTR_OSSR;
-    TIM1->EGR = TIM_EGR_COMG | TIM_EGR_UG;
+    TIM1->EGR = TIM_EGR_COMG;
     __HAL_TIM_ENABLE(htim);
 }
 

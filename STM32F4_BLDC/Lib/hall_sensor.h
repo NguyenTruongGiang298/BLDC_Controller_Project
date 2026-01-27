@@ -16,9 +16,9 @@
 
 #define PULSE_PER_ROUND  (24U)
 #define PI               (3.14159265359)
-#define MAX_TICKS        (1000000U)
-#define VELOCITY_ERROR   (0U)
-#define ERROR_STEP       (0U)
+#define MAX_TICKS        (1000000)
+#define VELOCITY_ERROR   (0)
+#define ERROR_STEP       (0)
 
 uint8_t Read_Hall_Sensor(void);
 uint16_t Calculate_Vel_RPM(const uint32_t ticks);

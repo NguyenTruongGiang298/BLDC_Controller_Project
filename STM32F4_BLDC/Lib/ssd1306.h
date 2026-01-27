@@ -1,6 +1,6 @@
 /**
  * @file ssd1306.c
- * @author Nguyên Trường Giang
+ * @author Nguyen Truong Giang
  * @brief Declare functions to use 1306 oled driver
  * @version 0.1
  * @date 2025-12-08

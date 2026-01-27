@@ -13,8 +13,8 @@
 #include "stm32f4xx_hal.h"
 
 uint8_t Read_Hall_Sensor(void)
-{
-    uint8_t step = ((GPIOA->IDR) >> 3) & 0x07;
+{   
+    uint8_t step = ((GPIOA->IDR) >> 3) & 0x07;  
     return (step == 0 || step == 7) ? ERROR_STEP : step;
 }
 uint16_t Calculate_Vel_RPM(const uint32_t ticks)
@@ -24,10 +24,10 @@ uint16_t Calculate_Vel_RPM(const uint32_t ticks)
     {
         res = VELOCITY_ERROR;
     }
-        else
-        {
-            res = (uint16_t)(MAX_TICKS*60)/(ticks*PULSE_PER_ROUND);
-        }
+		else
+		{
+		    res = (uint16_t)(MAX_TICKS*60)/(ticks*PULSE_PER_ROUND);
+		}
     return res;
 }
 float Calculate_Vel_Rads(const uint32_t ticks)
@@ -37,9 +37,11 @@ float Calculate_Vel_Rads(const uint32_t ticks)
     {
         res = VELOCITY_ERROR;
     }
-    else
-    {
-        res = (float)(MAX_TICKS*2.0f*PI)/((float)ticks*PULSE_PER_ROUND);
-    }
+		else 
+		{
+		    res = (float)(MAX_TICKS*2.0f*PI)/((float)ticks*PULSE_PER_ROUND);
+		}
+   
     return res;
 }
+

@@ -1,6 +1,6 @@
 /**
  * @file Fonts_SSD1306.c
- * @author Nguyễn Trường Giang
+ * @author Nguyen Truong Giang
  * @brief Define different font sizes for SSD1306 Driver
  * @version 0.1
  * @date 2025-12-07
